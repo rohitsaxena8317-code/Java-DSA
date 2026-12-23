@@ -1,0 +1,228 @@
+
+/*
+==================================================
+HASHING - DSA QUICK REVISION NOTES
+==================================================
+
+1. TWO SUM
+Pattern: HashSet / HashMap
+
+- For each element, check whether target - elem exists.
+- HashSet: when only existence is required.
+- HashMap: when indices or frequencies are required.
+
+Time: O(n) average
+Space: O(n)
+
+
+2. UNION OF TWO ARRAYS
+Pattern: HashSet
+
+- Insert elements of both arrays into a HashSet.
+- Duplicates are automatically removed.
+
+Time: O(n + m) average
+Space: O(n + m)
+
+
+3. LONGEST CONSECUTIVE SEQUENCE
+Pattern: HashSet
+
+- Insert all elements into a HashSet.
+- Start counting only when x - 1 does not exist.
+- Continue while x + 1, x + 2, ... exist.
+
+Time: O(n) average
+Space: O(n)
+
+Important: Start only from the beginning of a sequence.
+
+
+4. MAXIMUM FREQUENCY ELEMENTS
+Pattern: HashMap frequency counting
+
+- Count the frequency of each element.
+- Find the maximum frequency.
+- Process elements with that frequency as required.
+
+Time: O(n) average
+Space: O(n)
+
+
+5. TOP K FREQUENT ELEMENTS
+Pattern: HashMap + PriorityQueue
+
+- Count element frequencies using HashMap.
+- Use a heap to select the K most frequent elements.
+- Define the comparator according to the required ordering.
+
+Time: O(n log k) with a size-k heap
+Space: O(n)
+
+
+6. SUBARRAY WITH ZERO SUM
+Pattern: Prefix Sum + HashSet
+
+- Maintain a running prefix sum.
+- If prefix sum becomes 0, a zero-sum subarray exists.
+- If a prefix sum repeats, the elements between its
+  previous and current positions sum to 0.
+
+Time: O(n) average
+Space: O(n)
+
+
+7. SUBARRAY WITH GIVEN SUM K
+Pattern: Prefix Sum + HashMap
+
+- Maintain running prefix sum.
+- Look for previousPrefix = currentPrefix - k.
+- For counting subarrays, store prefix-sum frequencies.
+- For checking existence, a HashSet can be sufficient.
+
+Time: O(n) average
+Space: O(n)
+
+Works with negative numbers.
+
+
+8. LONGEST SUBARRAY WITH SUM K
+Pattern: Prefix Sum + HashMap
+
+- Store the earliest index of each prefix sum.
+- Initialize map with (0, -1).
+- At index i, calculate sum - k.
+- If it exists, update length using i - earliestIndex.
+- Never overwrite the earliest index of a prefix sum.
+
+Time: O(n) average
+Space: O(n)
+
+Works with negative numbers.
+
+
+9. COUNT DISTINCT ELEMENTS IN EVERY WINDOW
+Pattern: Sliding Window + HashMap
+
+- Build frequencies for the first window.
+- Add the incoming element's frequency.
+- Decrease the outgoing element's frequency.
+- Remove its key when the frequency becomes zero.
+- Map size gives the distinct count.
+
+Time: O(n) average
+Space: O(k) for window size k
+
+
+10. MAXIMUM SUBARRAY SUM OF SIZE K
+WITH ALL DISTINCT ELEMENTS
+Pattern: Sliding Window + HashMap
+
+- Maintain the sum and frequencies of the current window.
+- Add the incoming element and remove the outgoing element.
+- A window is valid when its size is k and the map
+  contains k distinct elements.
+- Update maximum sum only for valid windows.
+
+Time: O(n) average
+Space: O(k)
+
+Important: Use long for the sum to avoid integer overflow.
+
+
+11. MAJORITY ELEMENT I
+Condition: Frequency > n / 2
+
+Naive:
+- Count each element separately.
+- Time: O(n^2), Space: O(1).
+
+Better:
+- HashMap stores element frequencies.
+- Time: O(n) average, Space: O(n).
+
+Optimal: Boyer-Moore Voting
+- Maintain candidate and count.
+- Same element: increment count.
+- Different element: decrement count.
+- When count is zero, select a new candidate.
+
+Time: O(n)
+Space: O(1)
+
+Verify the candidate if a majority is not guaranteed.
+
+
+12. MAJORITY ELEMENT II
+Condition: Frequency > n / 3
+
+- At most TWO elements can qualify.
+- Maintain two candidates and their counts.
+- Match a candidate: increment its count.
+- Empty candidate slot: assign the new candidate.
+- Otherwise, decrement both counts.
+- Verify actual frequencies in a second traversal.
+
+Time: O(n)
+Space: O(1) auxiliary space
+
+Verification is necessary when valid elements are not
+guaranteed to exist.
+
+
+13. MORE THAN N / K OCCURRENCES
+Professor's Cancellation Approach
+
+- At most k - 1 candidates can qualify.
+- If the element exists in the map, increment its count.
+- Else if map size < k - 1, insert it with count 1.
+- Otherwise, decrement all candidate counts.
+- Remove entries whose counts become zero.
+- After the first traversal, verify actual frequencies.
+
+Time: O(n * k)
+Space: O(k) auxiliary space
+
+For fixed k, time is O(n).
+
+Important: Cancellation counts are not actual frequencies.
+
+
+==================================================
+IMPORTANT HASHING RULES
+==================================================
+
+1. getOrDefault(key, 0)
+   Gets the current frequency or returns 0.
+
+2. Frequency update:
+   map.put(x, map.getOrDefault(x, 0) + 1);
+
+3. Decrease frequency:
+   map.put(x, map.get(x) - 1);
+
+4. Remove zero-frequency keys:
+   map.remove(x);
+
+5. Map.Entry traversal:
+   for (Map.Entry<Integer, Integer> e : map.entrySet())
+
+6. Update an existing entry:
+   e.setValue(newValue);
+
+7. Do not structurally remove keys directly inside an
+   enhanced for loop over map.entrySet().
+   Collect keys first, then remove them afterward.
+
+8. Prefix Sum patterns:
+   Existence -> HashSet
+   Counting   -> HashMap of frequencies
+   Longest    -> HashMap of earliest indices
+
+9. Sliding Window:
+   Add incoming element, remove outgoing element,
+   and delete keys when their frequency becomes zero.
+
+10. Average HashMap/HashSet operation:
+    O(1) per operation; worst-case behavior can differ.
+*/
