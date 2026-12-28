@@ -1,5 +1,5 @@
 
-package Strings;
+
 // import java.util.*;
 
 class repeatedCharacter {

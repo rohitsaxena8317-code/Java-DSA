@@ -1,4 +1,4 @@
-package Strings;
+
 class palindromeNumber {
 
     public boolean isPalindrome(int x) {
