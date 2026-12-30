@@ -15,7 +15,7 @@
 
 import java.util.Arrays;
 
-class Solution {
+class MinimumIndexedChar {
     public int minIndexChar(String s1, String s2) {
         int[] count = new int[26];
         Arrays.fill(count, -1);
